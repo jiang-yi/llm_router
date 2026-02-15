@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Router</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>LLM Router</h1>
+
+        <div class="input-container">
+            <textarea id="question" placeholder="Ask a question..."></textarea>
+            <button id="submit">Submit</button>
+        </div>
+
+        <div class="response-container">
+            <h2>Answer</h2>
+            <div id="answer"></div>
+        </div>
+
+        <div class="models-container">
+            <div class="models-toolbar">
+                <button id="toggle-models">Show Available Models</button>
+                <button id="refresh-models" class="secondary">Refresh</button>
+            </div>
+
+            <div id="models-panel" class="hidden">
+                <div class="models-summary">
+                    <div class="summary-card">
+                        <h3>Available LLMs</h3>
+                        <p id="available-count">0</p>
+                        <ul id="available-models" class="summary-list"></ul>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Running LLMs</h3>
+                        <p id="running-count">0</p>
+                        <ul id="running-models" class="summary-list"></ul>
+                    </div>
+                </div>
+
+                <div class="models-actions">
+                    <button id="select-all-models" class="secondary">Select All</button>
+                    <button id="clear-selected-models" class="secondary">Clear</button>
+                    <button id="load-selected">Run Selected Together</button>
+                    <span id="load-status"></span>
+                </div>
+                <div class="tier-mapping-card">
+                    <h3>Tier Assignment (Selection Order)</h3>
+                    <ul id="tier-mapping-list" class="tier-mapping-list"></ul>
+                </div>
+                <div id="models-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
