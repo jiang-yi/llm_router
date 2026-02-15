@@ -212,10 +212,10 @@ async def generate_with_litellm(model_name: str, question: str) -> str:
 
 
 async def generate_with_litellm_stream(model_name: str, question: str):
-    url = f"{OLLAMA_BASE_URL}/api/chat"
+    url = f"{OLLAMA_BASE_URL}/api/generate"
     payload = {
         "model": model_name,
-        "messages": [{"role": "user", "content": question}],
+        "prompt": question,
         "stream": True,
     }
 
@@ -234,8 +234,7 @@ async def generate_with_litellm_stream(model_name: str, question: str):
                 if not chunk:
                     continue
 
-                message = _as_dict(chunk.get("message"))
-                content = message.get("content")
+                content = chunk.get("response")
                 if isinstance(content, str) and content:
                     yield content
 
